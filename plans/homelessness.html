@@ -87,6 +87,7 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 @media(max-width:600px){.plan table{display:block;overflow-x:auto}}
 .morep{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:3px solid var(--navy);margin-top:36px;padding-top:12px}
 .fnav{display:flex;flex-wrap:wrap;gap:8px 40px}.fnav h4{margin:0 0 6px;font:800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fce5a7}.fnav ul{list-style:none;margin:0;padding:0}.fnav li{margin:0}.fnav a{display:inline-flex;align-items:center;min-height:32px;color:#fff;text-decoration:none}.fnav a:hover{text-decoration:underline}.fcopy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;margin-top:8px;font-size:14px;color:#fff}
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;padding:16px max(5vw,16px);background:var(--navy);color:#fff;border-top:6px solid var(--red);font-size:15px}.cookie[hidden]{display:none}.cookie p{margin:0;max-width:90ch;color:#fff}.cookie a{color:#fff}.cookie button{min-height:44px;padding:0 22px;background:var(--red);color:#fff;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -196,5 +197,21 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
   </div>
   <div class="fcopy">&copy; 2026 Ashley Brown. All rights reserved.</div>
 </div></footer>
+<div class="cookie" id="cookie-notice" role="region" aria-label="Cookie notice" hidden>
+  <p>This site uses cookies. Google Analytics, loaded through Google Tag Manager, helps us see how people use these pages. It can collect details about your visit, such as your device, your browser, and the pages you view. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p>
+  <button type="button" id="cookie-ok">Got it</button>
+</div>
+<script>
+{
+  const key='astw-cookie-notice', box=document.getElementById('cookie-notice');
+  let seen=false;
+  try{seen=localStorage.getItem(key)==='dismissed'}catch(e){}
+  if(!seen)box.hidden=false;
+  document.getElementById('cookie-ok').addEventListener('click',()=>{
+    box.hidden=true;
+    try{localStorage.setItem(key,'dismissed')}catch(e){}
+  });
+}
+</script>
 </body>
 </html>
