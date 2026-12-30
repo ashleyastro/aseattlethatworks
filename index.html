@@ -71,6 +71,8 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 .fnav{display:flex;flex-wrap:wrap;gap:8px 40px}.fnav h4{margin:0 0 6px;font:800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fce5a7}.fnav ul{list-style:none;margin:0;padding:0}.fnav li{margin:0}.fnav a{display:inline-flex;align-items:center;min-height:32px;color:#fff;text-decoration:none}.fnav a:hover{text-decoration:underline}.fcopy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;margin-top:8px;font-size:14px;color:#fff}
 .soon{display:inline-flex;align-items:center;min-height:32px;margin-top:6px;padding:0 12px;border:2px solid var(--red);color:var(--red);font:800 14px Montserrat,sans-serif}.pillar p em{font-style:italic}
 .cookie{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;padding:16px max(5vw,16px);background:var(--navy);color:#fff;border-top:6px solid var(--red);font-size:15px}.cookie[hidden]{display:none}.cookie p{margin:0;max-width:90ch;color:#fff}.cookie a{color:#fff}.cookie button{min-height:44px;padding:0 22px;background:var(--red);color:#fff;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
+.cform{display:grid;gap:18px;max-width:640px}.cform label{display:block;font-weight:600;margin-bottom:6px}.cform input,.cform textarea{width:100%;min-height:48px;padding:11px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--soft);border-radius:0}.cform textarea{min-height:180px;resize:vertical}.cform :is(input,textarea):focus-visible{outline:3px solid var(--red);outline-offset:2px}.cform .btn{justify-self:start;font:700 16.5px Inter,sans-serif;cursor:pointer}.cform .btn:disabled{opacity:.65;cursor:default}.cform .hp{position:absolute;left:-9999px}.cform .fine{font-size:15px;color:var(--soft);margin:0}.cstatus{margin:0;font-weight:600}.cstatus:empty{display:none}.cstatus.bad{border-left:6px solid var(--red);padding-left:14px}
+@media(max-width:480px){nav .wrap{gap:0 24px;padding-top:12px}.brand{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -107,6 +109,7 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 <div><small>A SEATTLE</small><span>THAT WORKS</span></div></a>
   <a class="tab" href="#home" data-v="home">Ideas</a>
   <a class="tab" href="#about" data-v="about">About</a>
+  <a class="tab" href="#contact" data-v="contact">Contact</a>
 </div></nav>
 
 <main>
@@ -231,6 +234,29 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
     </div>
   </div></div>
 </section>
+
+<section class="view" id="v-contact" hidden>
+  <div class="band hero" style="padding-bottom:clamp(32px,5vw,72px)"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <h1>Contact us</h1>
+      <p class="lede">Have an idea, a question, or a problem on your block? Tell us what you see and what you think would help.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <form class="cform" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New message from aseattlethatworks.org">
+      <input type="hidden" name="from_name" value="A Seattle That Works">
+      <div class="hp" aria-hidden="true"><label>Leave this box empty <input type="text" id="cf-extra" tabindex="-1" autocomplete="off"></label></div>
+      <div><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+      <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      <div><label for="cf-message">Message</label><textarea id="cf-message" name="message" maxlength="5000" required></textarea></div>
+      <p class="fine">All fields are required. We use your name, email, and message to read and answer your note. Web3Forms, a form service, processes and stores submissions for us. <a href="https://web3forms.com/privacy">Web3Forms privacy policy</a></p>
+      <button class="btn" type="submit">Send message</button>
+      <p class="cstatus" id="cf-status" role="status" tabindex="-1"></p>
+    </form>
+  </div></div>
+</section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -266,7 +292,7 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 <div><strong style="color:#fff">A Seattle That Works</strong><br>Practical ideas for the city's basics.</div></div>
   <div class="fnav" role="navigation" aria-label="Footer">
     <div><h4>The plans</h4><ul><li><a href="plans/public-safety.html">Public safety first</a></li><li><a href="plans/budget.html">A budget that adds up</a></li><li><a href="plans/sidewalks.html">Neighborhood basics</a></li><li><a href="plans/homelessness.html">Homelessness</a></li><li><a href="plans/fair-lending.html">Fair lending</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="#about">About this project</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="#about">About this project</a></li><li><a href="#contact">Contact us</a></li></ul></div>
   </div>
   <div class="fcopy">&copy; 2026 Ashley Brown. All rights reserved.</div>
 </div></footer>
@@ -274,14 +300,34 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 <script>
 {
   const show=()=>{
-    const id=location.hash==='#about'?'about':'home';
-    document.getElementById('v-home').hidden=id!=='home';
-    document.getElementById('v-about').hidden=id!=='about';
+    const id={'#about':'about','#contact':'contact'}[location.hash]||'home';
+    for(const v of ['home','about','contact'])document.getElementById('v-'+v).hidden=id!==v;
     document.querySelectorAll('nav a.tab').forEach(a=>a.dataset.v===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    if(location.hash==='#about'||location.hash==='#home')window.scrollTo(0,0);
+    if(['#about','#contact','#home'].includes(location.hash))window.scrollTo(0,0);
   };
   addEventListener('hashchange',show);
   show();
+}
+</script>
+<script>
+{
+  const form=document.getElementById('contact-form'), status=document.getElementById('cf-status'), btn=form.querySelector('button');
+  const say=(text,bad)=>{status.textContent=text;status.classList.toggle('bad',!!bad);status.focus()};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(document.getElementById('cf-extra').value)return;
+    btn.disabled=true;btn.textContent='Sending...';
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      const out=await res.json();
+      if(!res.ok||out.success===false)throw new Error(out.message);
+      form.reset();
+      say('Thank you. Your message was sent.');
+    }catch(err){
+      say('Your message was not sent. Your text is still here, so please try again in a few minutes.',true);
+    }
+    btn.disabled=false;btn.textContent='Send message';
+  });
 }
 </script>
 <div class="cookie" id="cookie-notice" role="region" aria-label="Cookie notice" hidden>
