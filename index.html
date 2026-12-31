@@ -72,6 +72,8 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 .soon{display:inline-flex;align-items:center;min-height:32px;margin-top:6px;padding:0 12px;border:2px solid var(--red);color:var(--red);font:800 14px Montserrat,sans-serif}.pillar p em{font-style:italic}
 .cookie{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;padding:16px max(5vw,16px);background:var(--navy);color:#fff;border-top:6px solid var(--red);font-size:15px}.cookie[hidden]{display:none}.cookie p{margin:0;max-width:90ch;color:#fff}.cookie a{color:#fff}.cookie button{min-height:44px;padding:0 22px;background:var(--red);color:#fff;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
 .cform{display:grid;gap:18px;max-width:640px}.cform label{display:block;font-weight:600;margin-bottom:6px}.cform input,.cform textarea{width:100%;min-height:48px;padding:11px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--soft);border-radius:0}.cform textarea{min-height:180px;resize:vertical}.cform :is(input,textarea):focus-visible{outline:3px solid var(--red);outline-offset:2px}.cform .btn{justify-self:start;font:700 16.5px Inter,sans-serif;cursor:pointer}.cform .btn:disabled{opacity:.65;cursor:default}.cform .hp{position:absolute;left:-9999px}.cform .fine{font-size:15px;color:var(--soft);margin:0}.cstatus{margin:0;font-weight:600}.cstatus:empty{display:none}.cstatus.bad{border-left:6px solid var(--red);padding-left:14px}
+.signup{background:var(--fog);border-bottom:1px solid var(--line);padding-block:clamp(32px,4vw,56px)}.signup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:24px clamp(24px,5vw,72px);align-items:center}.signup p{margin:14px 0 0;font-size:18px}.signup .fine{font-size:15px;color:var(--soft)}.signup iframe{display:block;width:100%;height:320px;border:1px solid #eee;background:#fff;color-scheme:light}
+@media(max-width:760px){.signup .wrap{grid-template-columns:minmax(0,1fr)}.signup iframe{max-width:480px}}
 @media(max-width:480px){nav .wrap{gap:0 24px;padding-top:12px}.brand{flex-basis:100%}}
 </style>
 </head>
@@ -157,6 +159,15 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
       <g fill="#d3242b"><rect x="196" y="340" width="26" height="5"/><rect x="430" y="340" width="30" height="5"/><rect x="290" y="364" width="30" height="5"/></g>
       <rect y="420" width="640" height="20" fill="#d3242b"/>
     </svg>
+  </div></div>
+
+  <div class="band signup" id="newsletter"><div class="wrap">
+    <div>
+      <h2>Get the newsletter</h2>
+      <p>New ideas, new plans, and updates to the ones already here, sent to your inbox.</p>
+      <p class="fine">Substack runs the newsletter and handles your email address. If the form does not load, <a href="https://aseattlethatworks.substack.com/subscribe">sign up on Substack</a>.</p>
+    </div>
+    <iframe src="https://aseattlethatworks.substack.com/embed" width="480" height="320" title="Newsletter signup form" frameborder="0" scrolling="no"></iframe>
   </div></div>
 
   <div class="band" id="ideas"><div class="wrap">
@@ -292,7 +303,7 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
 <div><strong style="color:#fff">A Seattle That Works</strong><br>Practical ideas for the city's basics.</div></div>
   <div class="fnav" role="navigation" aria-label="Footer">
     <div><h4>The plans</h4><ul><li><a href="plans/public-safety.html">Public safety first</a></li><li><a href="plans/budget.html">A budget that adds up</a></li><li><a href="plans/sidewalks.html">Neighborhood basics</a></li><li><a href="plans/homelessness.html">Homelessness</a></li><li><a href="plans/fair-lending.html">Fair lending</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="#about">About this project</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="#about">About this project</a></li><li><a href="#contact">Contact us</a></li><li><a href="#newsletter">Get the newsletter</a></li></ul></div>
   </div>
   <div class="fcopy">&copy; 2026 Ashley Brown. All rights reserved.</div>
 </div></footer>
@@ -304,6 +315,7 @@ footer .logo{width:56px;height:56px;vertical-align:middle;margin-right:12px}
     for(const v of ['home','about','contact'])document.getElementById('v-'+v).hidden=id!==v;
     document.querySelectorAll('nav a.tab').forEach(a=>a.dataset.v===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     if(['#about','#contact','#home'].includes(location.hash))window.scrollTo(0,0);
+    else if(location.hash==='#newsletter')document.getElementById('newsletter').scrollIntoView();
   };
   addEventListener('hashchange',show);
   show();
